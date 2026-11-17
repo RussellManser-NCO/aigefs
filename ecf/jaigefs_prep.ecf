@@ -1,52 +1,58 @@
-#PBS -N aigefs_prep_%MEMBER%_%CYC%
-#PBS -j oe
-#PBS -S /bin/bash
-#PBS -q %QUEUE%
-#PBS -l walltime=00:30:00
-#PBS -A %PROJ%-%PROJENVIR%
-#PBS -l place=shared,select=1:ncpus=1:mem=10GB
-#PBS -l debug=true
+#!/bin/bash
+###SBATCH -J aigefs_prep_%MEMBER%_%CYC%
+#SBATCH -J aigefs_prep_mem000_12
+#SBATCH -p compute
+#SBATCH -t 00:30:00
+###SBATCH -A %PROJ%-%PROJENVIR%
+#SBATCH --nodes=1
+#SBATCH --tasks=1
+#SBATCH --mem=10GB
+#SBATCH -v
+###SBATCH %%x.o%%j
+#SBATCH -o %x.o%j
 
 export model=aigefs
 
-%include <head.h>
-%include <envir-p1.h>
+#%include <head.h>
+#%include <envir-p1.h>
+export job=${SLURM_JOB_NAME}
+export jobid=${job}.${SLURM_JOB_ID}
+export HOMEaigefs=/lfs/work/russell_manser/software/aigefs.v1.0.7
+source ${HOMEaigefs}/versions/run.ver
+module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-${intel_ver:?}.0/modules_flat/Core
+module use /lfs/work/russell_manser/modulefiles
+module load prod_util/2.0.15
 
-export cyc=%CYC%
+#export cyc=%CYC%
+export cyc=12
 
-module load intel/${intel_ver:?}
-module load craype/${craype_ver:?}
-module load cray-mpich/${cray_mpich_ver:?}
-module load netcdf-D/${netcdf_D_ver:?}
-module load libaec/${libaec_ver:?}
-module load ip/${ip_ver:?}
+module load netcdf-c/${netcdf_c_ver:?}
 module load g2c/${g2c_ver:?}
-module load jasper/${jasper_ver:?}
-module load libpng/${libpng_ver:?}
-module load zlib/${zlib_ver:?}
 module load wgrib2/${wgrib2_ver:?}
-module load libjpeg-turbo/${libjpeg_turbo_ver:?}
+module load libpng/${libpng_ver:?}
 
 source ${HOMEaigefs}/venv/bin/activate
 
 module list
 
-export MEMBER=%MEMBER%          # mem000-mem030
-export GEFS_MEMBER=ge%GEFS_MEMBER%  # c00, p01-p30
+#export MEMBER=%MEMBER%          # mem000-mem030
+export MEMBER=mem000          # mem000-mem030
+#export GEFS_MEMBER=ge%GEFS_MEMBER%  # c00, p01-p30
+export GEFS_MEMBER=gec00  # c00, p01-p30
 
 ${HOMEaigefs}/jobs/JAIGEFS_PREP
 
 if [[ $? -ne 0 ]]; then
-    ecflow_client --msg="***JOB ${ECF_NAME} ERROR RUNNING J-SCRIPT"
-    ecflow_client --abort
+#    ecflow_client --msg="***JOB ${ECF_NAME} ERROR RUNNING J-SCRIPT"
+#    ecflow_client --abort
     exit
 fi
 
-%include <tail.h>
-%manual
+#%include <tail.h>
+#%manual
 ###############################################################################
 #
 #  PURPOSE: Prepare data for running a machine learning model with GEFS inputs
 #
 ###############################################################################
-%end
+#%end

@@ -37,6 +37,6 @@ ls -lR $DATA/data
 $USHaigefs/gen_aigefs_ics.py "$m1_PDYHH" "$curr_PDYHH" "$GEFS_MEMBER" -o output
 export err=$?; err_chk
 
-cpfs output/${MEMBER}/mlgefs.t${cyc}z.ic.nc $COMOUT/aigefs.t${cyc}z.ic.nc
+cpfs output/${MEMBER}/aigefs.t${cyc}z.ic.nc $COMOUT
 
 echo "$0 completed normally"
