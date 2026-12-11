@@ -19,9 +19,8 @@ export cuda_ver=12.9.1
 export gefs_ver="v12.3"
 
 # SPA testing
-export PDY=20261002
-export DATAROOT=/lfs/scratch/russell_manser/tmp
-export COMINgefs=/lfs/scratch/russell_manser/com/gefs/v12.3
-export COMINgefsm1=/lfs/scratch/russell_manser/com/gefs/v12.3
-export COMINgefsm2=/lfs/scratch/russell_manser/com/gefs/v12.3
-export COMOUT=/lfs/scratch/russell_manser/com/aigefs/v1.0/aigefs.20261002
+export COMINgefs=${COMROOT}/gefs/v12.3
+export COMINgefsm1=${COMROOT}/gefs/v12.3
+export COMINgefsm2=${COMROOT}/gefs/v12.3
+export COMOUT=${COMROOT}/aigefs/v1.0
+export COMIN=${COMROOT}/aigefs/v1.0
