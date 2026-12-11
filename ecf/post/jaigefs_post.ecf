@@ -1,11 +1,13 @@
-#PBS -N aigefs_post_%MEMBER%_f%FHR%_%CYC%
-#PBS -j oe
-#PBS -S /bin/bash
-#PBS -q %QUEUE%
-#PBS -l walltime=00:05:00
-#PBS -A %PROJ%-%PROJENVIR%
-#PBS -l place=shared,select=1:ncpus=1:mem=4GB
-#PBS -l debug=true
+#!/bin/bash
+#SBATCH -J aigefs_post_%MEMBER%_f%FHR%_%CYC%
+#SBATCH -p compute
+#SBATCH -t 00:05:00
+###SBATCH -A %PROJ%-%PROJENVIR%
+#SBATCH --nodes=1
+#SBATCH --tasks=1
+#SBATCH --mem=4GB
+#SBATCH -v
+#SBATCH -o %%x.o%%j
 
 export model=aigefs
 
@@ -16,18 +18,13 @@ export cyc=%CYC%
 export MEMBER=%MEMBER% # mem000-mem030
 export fh=%FHR%
 
-module load intel/${intel_ver:?}
-module load craype/${craype_ver:?}
-module load cray-mpich/${cray_mpich_ver:?}
-module load netcdf-D/${netcdf_D_ver:?}
-module load libaec/${libaec_ver:?}
-module load ip/${ip_ver:?}
+module use /lfs/work/alexander_richert/stack/spack-stack/envs/nco-sci-oneapi-${intel_ver:?}.0/modules_flat/Core
+module use /lfs/work/russell_manser/modulefiles
+
+module load netcdf-c/${netcdf_c_ver:?}
 module load g2c/${g2c_ver:?}
-module load jasper/${jasper_ver:?}
-module load libpng/${libpng_ver:?}
-module load zlib/${zlib_ver:?}
 module load wgrib2/${wgrib2_ver:?}
-module load libjpeg-turbo/${libjpeg_turbo_ver:?}
+module load libpng/${libpng_ver:?}
 
 module list
 
